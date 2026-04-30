@@ -20,9 +20,7 @@ namespace MeinAdressBuch
             {
                 Console.WriteLine("Bitte Namen und Passwort mit Abstand getrennt Eingaben...");
                 PersonalData = Console.ReadLine()!;
-
-                if (PersonalData == null) 
-                    Console.WriteLine("Falsche Eingabe!");
+                if (PersonalData == null) Console.WriteLine("Falsche Eingabe!");
                 else
                 {
                     UserList = File.ReadAllText(UserListTxtPath);
@@ -40,9 +38,10 @@ namespace MeinAdressBuch
 
                     if (IdentityIsCorrect)
                     {
-                        Console.WriteLine($"\nBenutzer Gefunden. Willkomen im Adressbuch!\n");
+                        Console.WriteLine($"\nBenutzer Gefunden. Willkomen in MeinAdressbuch!\n");
                         meinAdressbuch.Start();
-                        Console.WriteLine($"\nBis Später Benutzer, Danke für das Nutzen von MeinAdressbuch");
+                        Console.WriteLine($"\nBis Später Benutzer, Danke für das Nutzen von MeinAdressbuch.");
+                        break;
                     }
                     else
                     {

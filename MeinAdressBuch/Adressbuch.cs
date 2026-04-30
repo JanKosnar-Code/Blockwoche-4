@@ -26,11 +26,10 @@ namespace MeinAdressBuch
 
             while (true)
             {
-                Console.WriteLine("Dateipfad zur Kontakte Datei eingeben...");
+                Console.WriteLine("Dateipfad zur Kontakte Datei eingeben...\n");
                 FilePath = Console.ReadLine();
 
-                if (FilePath == null)
-                    Console.WriteLine($"\n\nFalsche Eingabe!\n\n");
+                if (FilePath == null) Console.WriteLine($"\n\nFalsche Eingabe!\n\n");
                 else
                 {
                     if (!File.Exists(FilePath))
@@ -60,33 +59,37 @@ namespace MeinAdressBuch
                 Console.WriteLine("X: Alle Änderungen Speichern");
                 Console.WriteLine("C: Programm Beenden\n");
                 Input = Console.ReadLine()!.ToLower();
-                switch (Input)
+                if (Input == null) Console.WriteLine("Falsche Eingabe!");
+                else
                 {
-                    case "h":
-                        personen.AddPerson();
-                        break;
-                    case "s":
-                        personen.PersonSearch();
-                        break;
-                    case "a":
-                        personen.AllPersons();
-                        break;
-                    case "l":
-                        personen.RemovePerson();
-                        break;
-                    case "x":
-                        personen.SaveChanges();
-                        break;
-                    case "c":
-                        Console.WriteLine("\nAlle Änderungen Speichern? (Ja/Nein)");
-                        Input = Console.ReadLine()!.ToLower();
-                        if (Input == "ja") { personen.SaveChanges(); Loop = false; }
-                        else if (Input == "nein") Loop = false;
-                        else Console.WriteLine("Falsche Eingabe!");
+                    switch (Input)
+                    {
+                        case "h":
+                            personen.AddPerson();
                             break;
-                    default:
-                        Console.WriteLine("\nFalsche Eingabe");
-                        break;
+                        case "s":
+                            personen.PersonSearch();
+                            break;
+                        case "a":
+                            personen.AllPersons();
+                            break;
+                        case "l":
+                            personen.RemovePerson();
+                            break;
+                        case "x":
+                            personen.SaveChanges();
+                            break;
+                        case "c":
+                            Console.WriteLine("\nAlle Änderungen Speichern? (Ja/Nein) \n");
+                            Input = Console.ReadLine()!.ToLower();
+                            if (Input == "ja") { personen.SaveChanges(); Loop = false; }
+                            else if (Input == "nein") Loop = false;
+                            else Console.WriteLine("\nFalsche Eingabe!");
+                            break;
+                        default:
+                            Console.WriteLine("Falsche Eingabe");
+                            break;
+                    }
                 }
             }
         }

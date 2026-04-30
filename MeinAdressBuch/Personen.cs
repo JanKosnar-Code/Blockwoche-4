@@ -8,6 +8,7 @@ using static System.Net.Mime.MediaTypeNames;
 
 namespace MeinAdressBuch
 {
+    // Hier sind (Fast) Alle wichtigen Funktionen Drinnen
     internal class Personen
     {
         private List<Person> personen; 
@@ -39,8 +40,9 @@ namespace MeinAdressBuch
 
                 count++;
             }
-            Console.WriteLine("Einen Path Für die File: ");
+            Console.WriteLine("\nEinen Path Für die File: ");
             Path = Console.ReadLine()!;
+            if (Path == null) { Console.WriteLine("\nFalsche Eingabe!"); return; }
             BackToTxt = Base64Encode(BackToTxt);
             File.WriteAllText(Path, BackToTxt);
 
@@ -49,6 +51,7 @@ namespace MeinAdressBuch
 
         public void AllPersons()
         {
+            Console.WriteLine("\n");
             foreach (Person p in personen)
             {
                 Console.WriteLine($"{p.Vorname} {p.Nachname} {p.Geburtsdatum} {p.Adresse} {p.Postleitzahl} {p.Telefonnummer}");
@@ -60,8 +63,9 @@ namespace MeinAdressBuch
             string Input = string.Empty;
             int Count = 1;
 
-            Console.Write("Gib einen Begriff in einem Kontakt ein (z.B. Ein Geburtsdatum oder einen Namen) um nach Kontakten die Übereinstimmen zu suchen: ");
+            Console.WriteLine("\nGib einen Begriff in einem Kontakt ein (z.B. Ein Geburtsdatum oder einen Namen) um nach Kontakten die Übereinstimmen zu suchen: ");
             Input = Console.ReadLine()!; Console.WriteLine("\n");
+            if (Input == null) { Console.WriteLine("Falsche Eingabe!"); return; }
 
             foreach (Person p in personen)
             {
@@ -91,8 +95,9 @@ namespace MeinAdressBuch
             string[] Text;
             Person p = new Person();
 
-            Console.WriteLine("Schreibe Vornamen, Nachnamen, Geburtsdatum, Adresse, Postleitzahl und Telefonnummer der Person die du Hinzufügen willst mit Beistrich Abstand (, ) Auf: ");
+            Console.WriteLine("\nSchreibe Vornamen, Nachnamen, Geburtsdatum, Adresse, Postleitzahl und Telefonnummer der Person die du Hinzufügen willst mit Beistrich Abstand (, ) Auf: \n");
             Input = Console.ReadLine()!;
+            if (Input == null) { Console.WriteLine("Falsche Eingabe!"); return; }
             ValidAnswer = Pruefen(Input);
 
             if (ValidAnswer == true)
@@ -119,9 +124,11 @@ namespace MeinAdressBuch
 
             int DelInput;
             int Count = 1;
+            int InterCount = 0;
 
-            Console.Write("Suche nach eien Namen und Nachnamen um Übereinstimmende Datensätze zu finden: ");
-            Input = Console.ReadLine()!;
+            Console.WriteLine("\nSuche nach eien Namen oder Nachnamen um Übereinstimmende Datensätze zu finden: ");
+            Input = Console.ReadLine()!; Console.WriteLine("\n");
+            if (Input == null) { Console.WriteLine("\nFalsche Eingabe!"); return; }
 
             foreach (Person p in personen)
             {
@@ -134,10 +141,13 @@ namespace MeinAdressBuch
                 if (FoundMatch)
                 {
                     Console.WriteLine($"{p.Vorname} {p.Nachname} {p.Geburtsdatum} {p.Adresse} {p.Postleitzahl} {p.Telefonnummer}");
+                    InterCount++;
                 }
 
                 Count++;
             }
+
+            if (InterCount == 0) { Console.WriteLine("\nKeine Personen mit diesen Angaben Gefunden."); return; }
 
             Console.WriteLine("\nWelchen der Datensätze willst du Löschen?\n");
             try
