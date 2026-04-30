@@ -157,7 +157,7 @@ namespace MeinAdressBuch
 
                 Console.WriteLine("\nLöschen Erfolgrsich1");
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 Console.WriteLine("Falsche Eingabe!");
             }
