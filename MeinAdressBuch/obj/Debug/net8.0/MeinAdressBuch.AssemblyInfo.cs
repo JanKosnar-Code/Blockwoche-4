@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MeinAdressBuch")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8239b8db3cad08ff1885e6008f25d9a22ab9242f")]
 [assembly: System.Reflection.AssemblyProductAttribute("MeinAdressBuch")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MeinAdressBuch")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
